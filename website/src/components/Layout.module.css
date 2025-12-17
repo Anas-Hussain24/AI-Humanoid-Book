@@ -1,0 +1,29 @@
+.layout {
+  padding: 2rem 0;
+  min-height: 100vh;
+}
+
+.header {
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #eaecef;
+}
+
+.header h1 {
+  margin-bottom: 0.5rem;
+}
+
+.main {
+  flex: 1;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .layout {
+    padding: 1rem 0;
+  }
+
+  .header {
+    margin-bottom: 1.5rem;
+  }
+}

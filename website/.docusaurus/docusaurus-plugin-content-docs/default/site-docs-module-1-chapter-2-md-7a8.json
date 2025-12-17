@@ -1,0 +1,26 @@
+{
+  "id": "module-1/chapter-2",
+  "title": "Chapter 2: Fundamentals of Humanoid Robotics",
+  "description": "Overview",
+  "source": "@site/docs/module-1/chapter-2.md",
+  "sourceDirName": "module-1",
+  "slug": "/module-1/chapter-2",
+  "permalink": "/docs/module-1/chapter-2",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/physical-ai-humanoid-robotics/physical-ai-humanoid-robotics-book/tree/main/docs/module-1/chapter-2.md",
+  "tags": [],
+  "version": "current",
+  "lastUpdatedBy": "Author",
+  "lastUpdatedAt": 1539502055000,
+  "frontMatter": {},
+  "sidebar": "tutorialSidebar",
+  "previous": {
+    "title": "Chapter 1: Introduction to Physical AI",
+    "permalink": "/docs/module-1/chapter-1"
+  },
+  "next": {
+    "title": "Chapter 3: Sensing and Perception in Physical AI",
+    "permalink": "/docs/module-1/chapter-3"
+  }
+}

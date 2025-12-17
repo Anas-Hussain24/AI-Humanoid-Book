@@ -1,0 +1,30 @@
+{
+  "id": "module-2/chapter-5",
+  "title": "Chapter 5: ROS 2 Fundamentals for Physical AI",
+  "description": "Overview",
+  "source": "@site/docs/module-2/chapter-5.md",
+  "sourceDirName": "module-2",
+  "slug": "/module-2/chapter-5",
+  "permalink": "/docs/module-2/chapter-5",
+  "draft": false,
+  "unlisted": false,
+  "editUrl": "https://github.com/physical-ai-humanoid-robotics/physical-ai-humanoid-robotics-book/tree/main/docs/module-2/chapter-5.md",
+  "tags": [],
+  "version": "current",
+  "lastUpdatedBy": "Author",
+  "lastUpdatedAt": 1539502055000,
+  "sidebarPosition": 5,
+  "frontMatter": {
+    "sidebar_label": "Chapter 5: ROS 2 Fundamentals for Physical AI",
+    "sidebar_position": 5
+  },
+  "sidebar": "tutorialSidebar",
+  "previous": {
+    "title": "Chapter 4: Control Systems for Physical AI",
+    "permalink": "/docs/module-1/chapter-4"
+  },
+  "next": {
+    "title": "Chapter 6: Simulation Environments for Humanoid Robotics",
+    "permalink": "/docs/module-2/chapter-6"
+  }
+}

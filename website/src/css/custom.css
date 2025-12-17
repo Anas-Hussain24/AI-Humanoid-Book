@@ -1,0 +1,10 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * CSS files in this directory will be merged and loaded by Docusaurus.
+ * You may import other CSS files here as well.
+ */
+
+/* Custom styles can be added here */

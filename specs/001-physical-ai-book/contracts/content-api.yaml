@@ -1,0 +1,269 @@
+openapi: 3.0.0
+info:
+  title: Physical AI & Humanoid Robotics Book Content API
+  description: API for accessing book content, chapters, and related information
+  version: 1.0.0
+  contact:
+    name: Book Development Team
+    email: content@physical-ai-book.org
+
+servers:
+  - url: https://physical-ai-humanoid-book.org
+    description: Production server
+
+paths:
+  /api/chapters:
+    get:
+      summary: Get list of all chapters
+      description: Retrieve all book chapters with metadata
+      responses:
+        '200':
+          description: List of all chapters
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  modules:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Module'
+
+  /api/chapters/{moduleId}/{chapterId}:
+    get:
+      summary: Get specific chapter content
+      description: Retrieve a specific chapter by module and chapter ID
+      parameters:
+        - name: moduleId
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [module-1, module-2]
+        - name: chapterId
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [chapter-1, chapter-2, chapter-3, chapter-4, chapter-5, chapter-6, chapter-7, chapter-8]
+      responses:
+        '200':
+          description: Chapter content and metadata
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Chapter'
+        '404':
+          description: Chapter not found
+
+  /api/search:
+    get:
+      summary: Search book content
+      description: Search across all book chapters
+      parameters:
+        - name: query
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 10
+      responses:
+        '200':
+          description: Search results
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  results:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/SearchResult'
+                  total:
+                    type: integer
+
+components:
+  schemas:
+    Module:
+      type: object
+      required:
+        - id
+        - title
+        - description
+        - position
+        - chapters
+      properties:
+        id:
+          type: string
+          description: Module identifier
+          example: "module-1"
+        title:
+          type: string
+          description: Module title
+          example: "The Robotic Nervous System (ROS 2)"
+        description:
+          type: string
+          description: Brief description of the module
+          example: "The software and communication layer of humanoid robots"
+        position:
+          type: integer
+          description: Module position in the book
+          example: 1
+        chapters:
+          type: array
+          description: Chapters in this module
+          items:
+            $ref: '#/components/schemas/ChapterSummary'
+
+    ChapterSummary:
+      type: object
+      required:
+        - id
+        - title
+        - position
+        - wordCount
+        - learningObjectives
+      properties:
+        id:
+          type: string
+          description: Chapter identifier
+          example: "chapter-1"
+        title:
+          type: string
+          description: Chapter title
+          example: "Introduction to ROS 2 Architecture"
+        position:
+          type: integer
+          description: Chapter position within module
+          example: 1
+        wordCount:
+          type: integer
+          description: Number of words in the chapter
+          example: 4250
+        learningObjectives:
+          type: array
+          description: Learning objectives for the chapter
+          items:
+            type: string
+          example: ["Understand ROS 2 core concepts", "Learn about DDS middleware", "Know design philosophy"]
+
+    Chapter:
+      type: object
+      allOf:
+        - $ref: '#/components/schemas/ChapterSummary'
+        - type: object
+          required:
+            - content
+            - introduction
+            - conclusion
+            - references
+            - codeExamples
+            - frontmatter
+          properties:
+            content:
+              type: string
+              description: Main chapter content in Markdown format
+            introduction:
+              type: string
+              description: Chapter introduction
+            conclusion:
+              type: string
+              description: Chapter conclusion
+            references:
+              type: array
+              description: Academic references
+              items:
+                $ref: '#/components/schemas/Reference'
+            codeExamples:
+              type: array
+              description: Code examples in the chapter
+              items:
+                $ref: '#/components/schemas/CodeExample'
+            frontmatter:
+              type: object
+              description: Docusaurus frontmatter metadata
+              additionalProperties: true
+
+    Reference:
+      type: object
+      required:
+        - id
+        - type
+        - citation
+      properties:
+        id:
+          type: string
+          description: Unique reference identifier
+        type:
+          type: string
+          description: Type of source
+          enum: [journal, conference, documentation, textbook, preprint]
+        citation:
+          type: string
+          description: Properly formatted citation in IEEE or ACM style
+        url:
+          type: string
+          description: URL for online sources
+        accessedDate:
+          type: string
+          format: date
+          description: Date when online resource was accessed
+
+    CodeExample:
+      type: object
+      required:
+        - title
+        - language
+        - code
+        - dependencies
+        - description
+      properties:
+        title:
+          type: string
+          description: Brief title of the example
+        language:
+          type: string
+          description: Programming language
+          enum: [python, cpp, xml, csharp, yaml]
+        code:
+          type: string
+          description: Complete, runnable code
+        dependencies:
+          type: array
+          description: Required dependencies with versions
+          items:
+            type: string
+        description:
+          type: string
+          description: Explanation of what the example demonstrates
+
+    SearchResult:
+      type: object
+      required:
+        - chapterId
+        - moduleId
+        - title
+        - snippet
+        - score
+      properties:
+        chapterId:
+          type: string
+          description: Chapter identifier
+        moduleId:
+          type: string
+          description: Module identifier
+        title:
+          type: string
+          description: Chapter title
+        snippet:
+          type: string
+          description: Snippet of content with search terms highlighted
+        score:
+          type: number
+          description: Relevance score
+          format: float
